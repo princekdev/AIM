@@ -43,8 +43,12 @@ def cards(items):
         col.markdown(f'<div class="card" style="--c:{color}"><span>{label}</span><b>{value}</b></div>', unsafe_allow_html=True)
 
 def chart(fig, col=st, height=330):
-    fig.update_layout(height=height, margin=dict(l=20, r=20, t=50, b=20), paper_bgcolor="white",
+    # Reserve room for tick labels and axis titles so Plotly does not clip or
+    # draw them on top of each other, especially in the two-column charts.
+    fig.update_layout(height=height, margin=dict(l=70, r=30, t=55, b=70), paper_bgcolor="white",
                       plot_bgcolor="white", font_color=NAVY)
+    fig.update_xaxes(automargin=True, title_standoff=12)
+    fig.update_yaxes(automargin=True, title_standoff=12)
     col.plotly_chart(fig, theme=None)
 
 def prob_chart(probs, col=st):
